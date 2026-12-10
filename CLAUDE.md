@@ -7,4 +7,5 @@
 - ネタ帳：`editorial/backlog.md`
 - 記事：`content/articles/*.md`／施設データ：`data/facilities.json`
 - ビルド：`python3 build.py`（要 `pip install markdown`）→ `dist/`
-- main ブランチへの直接の記事追加はしない。必ずPRを出し、オーナーの承認（Merge）で公開する
+- 採点基準：`editorial/REVIEW_RUBRIC.md`
+- main ブランチへの直接の記事追加はしない。必ずPRを出し、別AIの採点で公開条件（80点以上など）を満たしたらMergeして公開する
