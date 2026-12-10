@@ -23,18 +23,20 @@ nav{display:flex;flex-wrap:wrap;gap:2px}nav a{color:#d8eee0;text-decoration:none
 .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--flag);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px;min-height:44px}
 .btn.ghost{background:transparent;border:1.5px solid #ffffff80}.btn.sm{padding:8px 14px;min-height:40px;font-size:14px;margin-top:6px}
 .tag{display:inline-block;font-size:12px;line-height:1.6;padding:1px 8px;border-radius:99px;background:var(--mist);color:var(--ink);margin:2px 6px 2px 0}
-.tag.self{background:var(--flag);color:#fff}
+.tag.self{background:transparent;border:1px solid var(--line);color:var(--sub);text-decoration:none;font-size:11px}
+.prb{display:inline-block;vertical-align:.35em;font:700 12px/1 'Noto Sans JP',sans-serif;color:var(--sub);border:1px solid var(--line);border-radius:4px;padding:4px 6px;margin-right:10px;text-decoration:none}
+.prs{font-size:11px;color:var(--sub);border:1px solid var(--line);border-radius:3px;padding:0 4px;margin-right:6px;font-weight:500}
 
 .tbl{width:100%;border-collapse:collapse;background:var(--card);font-size:15px;line-height:1.6}
 .tbl th,.tbl td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .tbl thead th{background:var(--green);color:#fff;white-space:nowrap}
-.tbl tr.me td{background:light-dark(#fff4f1,#2a1612)}
+
 @media(min-width:601px){.scroll>.tbl{min-width:860px}.tbl td:first-child{min-width:10em}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--sub)}.stack td:empty{display:none}}
 
 .fgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px;margin-top:28px}
 .fcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0}
-.fgrid2 .fcard{margin:0}.fcard.me{border-color:var(--flag)}
+.fgrid2 .fcard{margin:0}
 .fcard .fhd b{font-size:17px;margin-right:6px}.fcard a{text-decoration:none}
 .fcard dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:4px 10px;margin:10px 0;font-size:14.5px}.fcard dt{color:var(--sub)}.fcard dd{margin:0}
 .fcard ul{margin:0;padding-left:1.2em;font-size:14.5px;color:var(--sub)}

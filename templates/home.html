@@ -59,7 +59,7 @@ fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:700;margin-bottom
 
 <section class="band" id="shindan"><div class="wrap">
   <h2 style="margin-top:0">3問でわかる、あなた向きの施設</h2>
-  <p class="note">選んだ条件と各施設の公開情報（料金体系・時間帯・レッスン形式）を照らし合わせて表示します。運営店舗も他施設と同じ基準で判定し、同点の場合は他施設を先に表示します。</p>
+  <p class="note">選んだ条件と各施設の公開情報（料金体系・時間帯・レッスン形式）を照らし合わせて表示します。当サイトの運営元の施設も同じ基準で判定し、同点の場合は他施設を先に表示します（<a href="{{BASE}}/about/#pr">広告表記について</a>）。</p>
   <form class="q" id="qf">
     <div>
       <fieldset><legend>1. いちばんの目的は？</legend><div class="opts" id="o1"></div></fieldset>
@@ -101,7 +101,7 @@ function run(){
   const v = {}; for (const id in Q) v[key[id]] = form.querySelector(`input[name=${id}]:checked`)?.value;
   const r = S.map((s,i)=>{let sc=0;const g=s.tags.goal.indexOf(v.goal);if(g===0)sc+=6;else if(g>0)sc+=4;if(s.tags.time.includes(v.time))sc+=1;if(s.tags.bud.includes(v.bud))sc+=2;return{s,sc,i}})
     .sort((a,b)=>b.sc-a.sc||(a.s.self?1:0)-(b.s.self?1:0)||a.i-b.i).slice(0,3);
-  out.innerHTML = r.map((x,k)=>`<div class="rk"><div class="n">${k+1}</div><div><a href="{{BASE}}/facilities/${esc(x.s.slug)}/"><b>${esc(x.s.name)}</b></a>${x.s.self?'<span class="tag self">運営店舗</span>':''}<p>${esc(x.s.why)}</p><span class="tag">${esc(x.s.type)}</span><span class="tag">${esc(x.s.price)}</span></div></div>`).join("") + '<p class="note">料金は目安です。体験で混雑状況と追加費用を確認しましょう。</p>';
+  out.innerHTML = r.map((x,k)=>`<div class="rk"><div class="n">${k+1}</div><div><a href="{{BASE}}/facilities/${esc(x.s.slug)}/"><b>${esc(x.s.name)}</b></a>${x.s.self?'<span class="tag self">運営元</span>':''}<p>${esc(x.s.why)}</p><span class="tag">${esc(x.s.type)}</span><span class="tag">${esc(x.s.price)}</span></div></div>`).join("") + '<p class="note">料金は目安です。体験で混雑状況と追加費用を確認しましょう。</p>';
 }
 form.addEventListener("change", run); form.addEventListener("submit", e=>e.preventDefault()); run();
 }

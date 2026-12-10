@@ -55,7 +55,7 @@ def load_articles():
 
 # ---------- 部品 ----------
 def badge_self(f):
-    return '<span class="tag self">運営店舗</span>' if f.get("self") else ""
+    return f'<a class="tag self" href="{BASE}/about/" title="当サイトの運営元です">運営元</a>' if f.get("self") else ""
 
 
 def fac_card(f):
@@ -74,12 +74,12 @@ def compare_table():
         for f in FAC)
     return ('<div class="scroll"><table class="tbl stack"><thead><tr><th>施設</th><th>タイプ</th><th>料金の目安</th><th>アクセス</th>'
             f'<th>向いている人</th></tr></thead><tbody>{rows}</tbody></table></div>'
-            '<p class="note">料金は税込の目安です。公開情報を編集部が確認したもので、改定やキャンペーンで変わります。必ず各施設の公式サイトでご確認ください。</p>')
+            '<p class="note">PR｜「運営元」の表示がある施設は当サイトの運営元です。料金は税込の目安です。公開情報を編集部が確認したもので、改定やキャンペーンで変わります。必ず各施設の公式サイトでご確認ください。</p>')
 
 
 def cta_box():
     return f'''<div class="ctabox"><div><b>西葛西駅 徒歩1分・24時間営業のインドアゴルフ</b>
-<p>当サイト運営店舗の「{e(CFG['operator'])}」では、体験レッスンを受け付けています。</p></div>
+<p>当サイト運営元の「{e(CFG['operator'])}」では、体験レッスンを受け付けています。</p></div>
 <a class="btn" href="{e(CFG['trial_url'])}">体験レッスンを見る</a></div>'''
 
 
@@ -103,7 +103,6 @@ def page(title, desc, body, path, jsonld=None, extra_head=""):
 <link rel="canonical" href="{e(canonical)}"><meta property="og:title" content="{e(full_title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{e(canonical)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{BASE}/static/style.css">{ld}{extra_head}</head><body>
-<div class="pr"><b>PR</b>　{e(CFG['disclosure'])}</div>
 <header><div class="wrap hdr"><a class="logo" href="{BASE}/"><svg width="20" height="24" viewBox="0 0 22 26" aria-hidden="true"><path d="M4 1v24" stroke="#fff" stroke-width="2.4"/><path d="M5 2l14 5-14 5z" fill="#e2402b"/></svg>{e(CFG['site_name'])}</a>
 <nav><a href="{BASE}/articles/">記事一覧</a><a href="{BASE}/facilities/">施設を比較</a><a href="{BASE}/#shindan">3問診断</a><a href="{BASE}/about/">運営者情報</a></nav></div></header>
 <main>{body}</main>
@@ -123,7 +122,7 @@ def write(path, content):
 def art_item(a):
     tags = "".join(f'<span class="tag">{e(t)}</span>' for t in a["tags"][:3])
     return f'''<a class="aitem" href="{BASE}/articles/{a['slug']}/"><span class="adate">{e(a['date'])}</span>
-<b>{e(a['title'])}</b><span class="adesc">{e(a['description'])}</span><span>{tags}</span></a>'''
+<b><span class="prs">PR</span>{e(a['title'])}</b><span class="adesc">{e(a['description'])}</span><span>{tags}</span></a>'''
 
 
 # ---------- 各ページ ----------
@@ -144,8 +143,7 @@ def build():
         updated = f'<span>更新 {e(a["updated"])}</span>' if a.get("updated") else ""
         content = f'''<article class="band"><div class="wrap narrow">
 <p class="crumb"><a href="{BASE}/">トップ</a> › <a href="{BASE}/articles/">記事一覧</a></p>
-<h1>{e(a['title'])}</h1><p class="meta"><span>公開 {e(a['date'])}</span>{updated}<span>文：{e(a.get('author','西葛西ゴルフ帖 編集部'))}</span></p>
-<p class="prline">この記事には、当サイト運営店舗（{e(CFG['operator'])}）の紹介が含まれます。</p>
+<h1><a class="prb" href="{BASE}/about/#pr" title="広告を含む記事です">PR</a>{e(a['title'])}</h1><p class="meta"><span>公開 {e(a['date'])}</span>{updated}<span>文：{e(a.get('author','西葛西ゴルフ帖 編集部'))}</span><a href="{BASE}/about/#pr">広告表記について</a></p>
 {f'<nav class="toc"><b>目次</b>{toc}</nav>' if toc else ''}
 <div class="prose">{body}</div>
 {cta_box()}
