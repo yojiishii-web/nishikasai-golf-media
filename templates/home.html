@@ -1,0 +1,108 @@
+<style>
+.hero{background:var(--green);color:#fff;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(30px,4.6vw,50px);line-height:1.15;margin-top:0}
+.hero p{color:#cfe7d8;max-width:34em}
+.kick{display:inline-block;background:#ffffff1f;color:#fff;font-size:13px;padding:4px 10px;border-radius:99px;margin-bottom:14px}
+.hero .txt{padding-bottom:clamp(28px,4vw,56px)}.hero .btns{display:flex;gap:8px;flex-wrap:wrap}
+.scene{width:100%;height:auto;display:block}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
+fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:700;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts label{position:relative}.opts input{position:absolute;opacity:0}
+.opts span{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;font-size:15px}
+.opts input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
+.opts input:focus-visible+span{outline:3px solid var(--flag);outline-offset:2px}
+.rk{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.rk .n{font:900 30px/1 "Zen Kaku Gothic New",sans-serif;color:var(--leaf)}.rk b{font-size:17px}.rk p{margin:4px 0 0;font-size:14px;color:var(--sub);line-height:1.6}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,28px)}
+.col{border-top:4px solid var(--green);padding-top:6px}.col h3{margin-top:8px}.col p{margin:0 0 8px}
+.col ul{margin:0;padding-left:1.2em;color:var(--sub);font-size:15px}
+.sechd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}.sechd h2{margin-top:0}
+@media(max-width:760px){.hero .wrap,.q,.cols{grid-template-columns:1fr}.hero .txt{padding-bottom:0}}
+</style>
+<section class="band hero"><div class="wrap">
+  <div class="txt">
+    <span class="kick">江戸川区 西葛西・葛西エリア</span>
+    <h1>西葛西のインドアゴルフ、目的別にえらぶ。</h1>
+    <p>習い放題のスクール、短期集中レッスン、24時間の打席、屋外の大型練習場。駅から歩ける範囲だけでも選択肢は10以上あります。料金と通い方の違いを、地元目線で整理しています。</p>
+    <div class="btns"><a class="btn" href="#shindan">3問で自分に合う施設を診断</a><a class="btn ghost" href="{{BASE}}/facilities/">比較表を見る</a></div>
+  </div>
+  <svg class="scene" viewBox="0 0 640 420" role="img" aria-label="インドア打席から見るシミュレーター画面のフェアウェイ">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3f0"/><stop offset="1" stop-color="#e6f5fb"/></linearGradient>
+      <linearGradient id="fw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cc07f"/><stop offset="1" stop-color="#2f8a57"/></linearGradient>
+      <linearGradient id="mat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a7d52"/><stop offset="1" stop-color="#1d5136"/></linearGradient>
+      <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0a3424"/><stop offset=".5" stop-color="#124a33"/><stop offset="1" stop-color="#0a3424"/></linearGradient>
+    </defs>
+    <rect width="640" height="420" fill="url(#wall)"/>
+    <rect x="70" y="30" width="500" height="250" rx="6" fill="#06261a"/>
+    <rect x="80" y="40" width="480" height="230" fill="url(#sky)"/>
+    <path d="M80 150h480v120H80z" fill="#8fcf8f"/>
+    <g fill="#3d8a5a"><ellipse cx="120" cy="150" rx="46" ry="22"/><ellipse cx="190" cy="146" rx="38" ry="18"/><ellipse cx="470" cy="148" rx="52" ry="22"/><ellipse cx="530" cy="152" rx="40" ry="18"/></g>
+    <rect x="236" y="118" width="18" height="34" fill="#cfd9df"/><rect x="258" y="104" width="22" height="48" fill="#b9c6cf"/><rect x="384" y="112" width="20" height="40" fill="#cfd9df"/>
+    <path d="M220 270 L300 152 L340 152 L420 270Z" fill="url(#fw)"/>
+    <ellipse cx="320" cy="156" rx="34" ry="8" fill="#8de0a0"/>
+    <path d="M322 156v-30" stroke="#fff" stroke-width="2"/><path d="M323 126l14 5-14 5z" fill="#e2402b"/>
+    <path d="M320 262 Q330 170 321 156" stroke="#fff" stroke-width="2.5" fill="none" stroke-dasharray="5 6" opacity=".9"/>
+    <g font-family="sans-serif" font-size="13" fill="#0f4a33"><rect x="92" y="52" width="118" height="54" rx="6" fill="#ffffffd9"/><text x="102" y="72">CARRY 182y</text><text x="102" y="94">HS 41.2m/s</text></g>
+    <path d="M0 420 L120 300 L520 300 L640 420Z" fill="url(#mat)"/><path d="M120 300 L520 300" stroke="#62b17e" stroke-width="2"/>
+    <rect x="290" y="340" width="70" height="26" rx="3" fill="#4a9a68"/><circle cx="325" cy="337" r="6" fill="#fff"/>
+    <g transform="translate(400 150)">
+      <circle cx="52" cy="70" r="16" fill="#f1c6a6"/><path d="M36 64 q16 -20 32 0 v-6 q-16-14-32 0z" fill="#fff"/>
+      <path d="M30 90 q22 -8 44 0 l6 90 h-56z" fill="#e2402b"/>
+      <path d="M32 180 l-6 90 h18 l10 -86z M70 180 l8 90 h-18 l-8 -86z" fill="#1f2a33"/>
+      <path d="M36 110 L-30 196" stroke="#d9d9d9" stroke-width="4" stroke-linecap="round"/><path d="M-34 192 l-12 8 l8 4 z" fill="#9aa4ad"/>
+      <path d="M38 98 L0 150 M66 100 L10 152" stroke="#f1c6a6" stroke-width="9" stroke-linecap="round"/>
+    </g>
+  </svg>
+</div></section>
+
+<section class="band" id="shindan"><div class="wrap">
+  <h2 style="margin-top:0">3問でわかる、あなた向きの施設</h2>
+  <p class="note">選んだ条件と各施設の公開情報（料金体系・時間帯・レッスン形式）を照らし合わせて表示します。運営店舗も他施設と同じ基準で判定し、同点の場合は他施設を先に表示します。</p>
+  <form class="q" id="qf">
+    <div>
+      <fieldset><legend>1. いちばんの目的は？</legend><div class="opts" id="o1"></div></fieldset>
+      <fieldset><legend>2. 通いたい時間帯は？</legend><div class="opts" id="o2"></div></fieldset>
+      <fieldset><legend>3. 月の予算は？</legend><div class="opts" id="o3"></div></fieldset>
+    </div>
+    <div aria-live="polite"><h3 style="margin-top:0">おすすめ順</h3><div id="out"></div></div>
+  </form>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="sechd"><h2>新着記事</h2><a href="{{BASE}}/articles/">記事一覧へ</a></div>
+  <div class="alist">{{LATEST}}</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="sechd"><h2>西葛西・葛西エリア 比較表</h2><a href="{{BASE}}/facilities/">施設ごとの詳細へ</a></div>
+  {{COMPARE}}
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2 style="margin-top:0">選ぶ前に知っておきたい3つのタイプ</h2>
+  <div class="cols">
+    <div class="col"><h3>月額習い放題スクール</h3><p>月会費の範囲で、決まった時間帯のレッスンを何度でも受けられる形。ゼロから始める人が続けやすい。</p><ul><li>強み：1回あたりが安くなる</li><li>注意：時間帯プランで料金が変わる</li></ul></div>
+    <div class="col"><h3>短期集中・コース型</h3><p>2〜12か月の期間を一括で申し込み、コースデビューまで一気に仕上げる形。総額は大きめ。</p><ul><li>強み：ゴールと期限がはっきり</li><li>注意：途中解約の条件を必ず確認</li></ul></div>
+    <div class="col"><h3>打席・シミュレーター会員</h3><p>レッスンより「自分で打つ時間」を買う形。データ計測やバーチャルラウンド、仲間とのイベントも楽しめる。</p><ul><li>強み：自分のペースで通える</li><li>注意：完全初心者はレッスン併用が安心</li></ul></div>
+  </div>
+</div></section>
+
+<script>
+{
+const S = {{FAC_JSON}};
+const Q = {o1:[["learn","ゼロから習いたい"],["fast","短期で一気に上達"],["self","自分のペースで打ちたい"],["fun","仲間・イベントを楽しみたい"]],o2:[["day","平日の昼"],["night","平日の夜"],["we","土日"]],o3:[["low","〜1万円"],["mid","1〜2万円"],["any","こだわらない"]]};
+const key = {o1:"goal",o2:"time",o3:"bud"}, def = {o1:0,o2:1,o3:1};
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+for (const id in Q) document.getElementById(id).innerHTML = Q[id].map(([v,l],i)=>`<label><input type="radio" name="${id}" value="${v}" ${i===def[id]?"checked":""}><span>${l}</span></label>`).join("");
+const form = document.getElementById("qf"), out = document.getElementById("out");
+function run(){
+  const v = {}; for (const id in Q) v[key[id]] = form.querySelector(`input[name=${id}]:checked`)?.value;
+  const r = S.map((s,i)=>{let sc=0;const g=s.tags.goal.indexOf(v.goal);if(g===0)sc+=6;else if(g>0)sc+=4;if(s.tags.time.includes(v.time))sc+=1;if(s.tags.bud.includes(v.bud))sc+=2;return{s,sc,i}})
+    .sort((a,b)=>b.sc-a.sc||(a.s.self?1:0)-(b.s.self?1:0)||a.i-b.i).slice(0,3);
+  out.innerHTML = r.map((x,k)=>`<div class="rk"><div class="n">${k+1}</div><div><a href="{{BASE}}/facilities/${esc(x.s.slug)}/"><b>${esc(x.s.name)}</b></a>${x.s.self?'<span class="tag self">運営店舗</span>':''}<p>${esc(x.s.why)}</p><span class="tag">${esc(x.s.type)}</span><span class="tag">${esc(x.s.price)}</span></div></div>`).join("") + '<p class="note">料金は目安です。体験で混雑状況と追加費用を確認しましょう。</p>';
+}
+form.addEventListener("change", run); form.addEventListener("submit", e=>e.preventDefault()); run();
+}
+</script>
