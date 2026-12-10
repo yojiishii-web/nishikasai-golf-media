@@ -8,4 +8,4 @@
 - 記事：`content/articles/*.md`／施設データ：`data/facilities.json`
 - ビルド：`python3 build.py`（要 `pip install markdown`）→ `dist/`
 - 採点基準：`editorial/REVIEW_RUBRIC.md`
-- main ブランチへの直接の記事追加はしない。必ずPRを出し、別AIの採点で公開条件（80点以上など）を満たしたらMergeして公開する
+- 公開条件（別AIの採点80点以上など）を満たした記事だけを main にプッシュして公開する。満たさない記事は `draft: true` で残し、`editorial/log.md` に【要確認】と書く
