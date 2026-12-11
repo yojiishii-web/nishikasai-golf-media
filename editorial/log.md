@@ -3,3 +3,4 @@
 | 日付 | slug | 検索ワード | 採点の経過 | 結果 | メモ |
 |---|---|---|---|---|---|
 | 2026-12-10 | nishikasai-golf-school-shoshinsha | 西葛西 ゴルフスクール 初心者 | 57→65→81 | 【要確認】 | 3回目で唯一残ったチキンゴルフの総額を比較サイト掲載額の幅に修正済み。公開してよければ draft: true を外す |
+| 2026-12-11 | nishikasai-golf-yoru | 西葛西 ゴルフ 夜 | 84→85→89（1・2回目は確認できない事実ありで不合格、修正後0件） | 公開 | 出典: https://nishikasaiindoorgolf.com/plan/ https://nishikasaiindoorgolf.com/ https://www.stepgolf.co.jp/store/nishikasai_top/ https://chicken-golf.com/schools/tokyo-nishikasai/ https://chicken-golf.com/faq/ https://www.konami.com/sportsclub/school/golf_academy/school/4062/ ／運営元公式の /lp/ が終日会員18,500円・平日10:00-22:00、トップが「月額8,800円から」で /plan/ と食い違い（オーナー確認） |
