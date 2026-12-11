@@ -19,6 +19,7 @@ header{position:sticky;top:0;z-index:5;background:var(--green)}
 .hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px max(5vw,16px);flex-wrap:wrap}
 .logo{font:900 20px "Zen Kaku Gothic New",sans-serif;color:#fff;text-decoration:none;display:flex;gap:8px;align-items:center}
 nav{display:flex;flex-wrap:wrap;gap:2px}nav a{color:#d8eee0;text-decoration:none;font-size:14px;padding:8px 10px;border-radius:6px}nav a:hover{background:#ffffff1a;color:#fff}
+.hdr nav a:last-child{border:1px solid #ffffff40}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--flag);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px;min-height:44px}
 .btn.ghost{background:transparent;border:1.5px solid #ffffff80}.btn.sm{padding:8px 14px;min-height:40px;font-size:14px;margin-top:6px}
@@ -45,7 +46,7 @@ nav{display:flex;flex-wrap:wrap;gap:2px}nav a{color:#d8eee0;text-decoration:none
 
 .alist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
 .aitem{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;color:var(--ink)}
-.aitem:hover{border-color:var(--leaf)}.aitem b{font-size:16.5px;line-height:1.5}.adate{font-size:13px;color:var(--sub)}.adesc{font-size:14px;color:var(--sub);line-height:1.6}
+.aitem{transition:border-color .15s,transform .15s}.aitem:hover{border-color:var(--leaf);transform:translateY(-2px)}.aitem b{font-size:16.5px;line-height:1.5}.adate{font-size:13px;color:var(--sub)}.adesc{font-size:14px;color:var(--sub);line-height:1.6}
 
 .crumb{font-size:13px;color:var(--sub);margin:0}.crumb a{color:var(--sub)}
 .meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--sub)}

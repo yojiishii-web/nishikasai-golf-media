@@ -37,7 +37,14 @@
     "source": "店舗公式サイト（料金プランページ）",
     "checked": "2026-12",
     "join": "10,000円",
-    "trial": "無料"
+    "trial": "無料",
+    "features": [
+      "near",
+      "trial",
+      "late",
+      "sim",
+      "rental"
+    ]
   },
   {
     "slug": "stepgolf-plus-nishikasai",
@@ -73,7 +80,12 @@
     "address": "東京都江戸川区西葛西6-16-1 BPRスクエア西葛西2F",
     "join": "43,780円（体験後7日以内の入会で11,000円オフ）",
     "trial": "無料",
-    "hours": "平日14:00〜22:00、土日祝9:00〜19:00"
+    "hours": "平日14:00〜22:00、土日祝9:00〜19:00",
+    "features": [
+      "near",
+      "trial",
+      "late"
+    ]
   },
   {
     "slug": "chicken-golf-nishikasai",
@@ -107,7 +119,12 @@
     "checked": "2026-12",
     "join": "35,000円",
     "trial": "お試しレッスン 3,000円",
-    "hours": "7:00〜23:00（年末年始休み）"
+    "hours": "7:00〜23:00（年末年始休み）",
+    "features": [
+      "near",
+      "late",
+      "rental"
+    ]
   },
   {
     "slug": "zen-golf-range-kasai",
@@ -139,7 +156,10 @@
     },
     "why": "全打席シミュレーター、レンジ会員とレッスン会員を選べる",
     "source": "比較サイト掲載情報",
-    "checked": "2026-12"
+    "checked": "2026-12",
+    "features": [
+      "sim"
+    ]
   },
   {
     "slug": "sanctuary-golf-kasai",
@@ -171,7 +191,10 @@
     "why": "少人数制レッスン。地下駐車場があり車でも通いやすい",
     "source": "複数の比較サイト（金額は会員種別で異なるため公式で要確認）",
     "checked": "2026-12",
-    "join": "11,000円（比較サイト掲載）"
+    "join": "11,000円（比較サイト掲載）",
+    "features": [
+      "parking"
+    ]
   },
   {
     "slug": "golf5-nishikasai-academy",
@@ -201,7 +224,8 @@
     },
     "why": "回数券制で、通う頻度が少なくても無駄が出にくい",
     "source": "比較サイト掲載情報（時間帯別の金額は公式で要確認）",
-    "checked": "2026-12"
+    "checked": "2026-12",
+    "features": []
   },
   {
     "slug": "konami-nishikasai-golf",
@@ -233,7 +257,10 @@
     },
     "why": "スポーツクラブ併設で温浴施設も使える",
     "source": "公式サイト・比較サイト掲載情報",
-    "checked": "2026-12"
+    "checked": "2026-12",
+    "features": [
+      "near"
+    ]
   },
   {
     "slug": "lotte-kasai-golf",
@@ -265,6 +292,9 @@
     },
     "why": "3階建て300打席・250ヤードの大型練習場",
     "source": "比較サイト掲載情報",
-    "checked": "2026-12"
+    "checked": "2026-12",
+    "features": [
+      "outdoor"
+    ]
   }
 ]

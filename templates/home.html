@@ -1,12 +1,43 @@
 <style>
-.hero{background:var(--green);color:#fff;padding-bottom:0}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:end}
-.hero h1{font-size:clamp(30px,4.6vw,50px);line-height:1.15;margin-top:0}
-.hero p{color:#cfe7d8;max-width:34em}
-.kick{display:inline-block;background:#ffffff1f;color:#fff;font-size:13px;padding:4px 10px;border-radius:99px;margin-bottom:14px}
-.hero .txt{padding-bottom:clamp(28px,4vw,56px)}.hero .btns{display:flex;gap:8px;flex-wrap:wrap}
+.hero{background:var(--green);color:#fff;padding-bottom:0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:auto -10% -40% 40%;height:120%;background:radial-gradient(closest-side,#2f8a5733,transparent);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end;position:relative}
+.hero h1{font-size:clamp(28px,3.6vw,44px);line-height:1.18;margin:0 0 .35em;word-break:keep-all;overflow-wrap:anywhere}
+.hero p.lead{color:#d3eadb;max-width:32em;font-size:16px}
+.kick{display:inline-block;background:#ffffff1f;color:#fff;font-size:13px;padding:4px 12px;border-radius:99px;margin-bottom:16px;letter-spacing:.04em}
+.hero .txt{padding-bottom:clamp(28px,4vw,56px)}
+.quick{margin:22px 0 8px}.quick b{display:block;font-size:13px;color:#b9dcc6;font-weight:500;margin-bottom:8px}
+.quick .chips{display:flex;flex-wrap:wrap;gap:8px}
+.quick a{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 14px;border-radius:99px;background:#fff;color:var(--green);font-weight:700;font-size:14.5px;text-decoration:none;box-shadow:0 2px 0 #0a3424}
+.quick a:hover{background:#eaf6ee}
+.hero .sub{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:14px;font-size:13px;color:#b9dcc6}.hero .sub a{color:#fff}
 .scene{width:100%;height:auto;display:block}
-.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
+
+.sh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.sh .no{font:900 15px/1 "Zen Kaku Gothic New",sans-serif;color:var(--flag);letter-spacing:.08em}
+.sh h2{margin:0}.sh .more{margin-left:auto;font-size:14.5px}
+.intro{color:var(--sub);margin:0 0 18px;max-width:46em}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.filters button{font:inherit;font-size:14.5px;min-height:42px;padding:8px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.filters button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.filters button[aria-pressed=true]::before{content:"✓"}
+.fbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--sub);margin-bottom:14px}
+.fbar button{font:inherit;font-size:14px;background:none;border:0;color:var(--leaf);text-decoration:underline;cursor:pointer;padding:6px}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 0 var(--line)}
+.fc.me{border-color:var(--leaf)}
+.fc .top{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.fc h3{margin:0;font-size:18px}.fc h3 a{color:var(--ink);text-decoration:none}.fc h3 a:hover{color:var(--leaf)}
+.fc .type{font-size:12.5px;color:var(--sub)}
+.fc .why{margin:0;font-size:15px;line-height:1.7}
+.fc dl{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 10px;margin:4px 0 0;font-size:14px;line-height:1.6}.fc dt{color:var(--sub)}.fc dd{margin:0}
+.feats{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.feat{font-size:12px;padding:2px 9px;border-radius:6px;background:var(--mist);color:var(--ink)}
+.fc .go{margin-top:auto;padding-top:6px;font-size:14.5px;font-weight:700}
+.empty{padding:24px;border:1px dashed var(--line);border-radius:14px;color:var(--sub)}
+
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
 fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:700;margin-bottom:8px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}.opts label{position:relative}.opts input{position:absolute;opacity:0}
 .opts span{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;font-size:15px}
@@ -14,18 +45,33 @@ fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:700;margin-bottom
 .opts input:focus-visible+span{outline:3px solid var(--flag);outline-offset:2px}
 .rk{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
 .rk .n{font:900 30px/1 "Zen Kaku Gothic New",sans-serif;color:var(--leaf)}.rk b{font-size:17px}.rk p{margin:4px 0 0;font-size:14px;color:var(--sub);line-height:1.6}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,28px)}
-.col{border-top:4px solid var(--green);padding-top:6px}.col h3{margin-top:8px}.col p{margin:0 0 8px}
-.col ul{margin:0;padding-left:1.2em;color:var(--sub);font-size:15px}
-.sechd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}.sechd h2{margin-top:0}
-@media(max-width:760px){.hero .wrap,.q,.cols{grid-template-columns:1fr}.hero .txt{padding-bottom:0}}
+
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ty{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.ty .k{font:900 13px/1 "Zen Kaku Gothic New",sans-serif;color:var(--leaf);letter-spacing:.06em}
+.ty h3{margin:8px 0 6px}.ty p{margin:0 0 10px;font-size:15px}
+.ty ul{margin:0;padding:0;list-style:none;font-size:14.5px}.ty li{padding:6px 0;border-top:1px solid var(--line)}.ty li b{color:var(--sub);font-weight:500;margin-right:6px}
+
+.op{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px)}
+.op p{margin:0 0 10px}.op .note{margin:0}
+.op ul{margin:0;padding-left:1.2em;font-size:15px}
+@media(max-width:760px){.hero .wrap,.q,.types,.op{grid-template-columns:1fr}.hero .txt{padding-bottom:0}.scene{max-width:420px;margin:0 auto}}
 </style>
+
 <section class="band hero"><div class="wrap">
   <div class="txt">
     <span class="kick">江戸川区 西葛西・葛西エリア</span>
-    <h1>西葛西のインドアゴルフ、目的別にえらぶ。</h1>
-    <p>習い放題のスクール、短期集中レッスン、24時間の打席、屋外の大型練習場。駅から歩ける範囲だけでも選択肢は10以上あります。料金と通い方の違いを、地元目線で整理しています。</p>
-    <div class="btns"><a class="btn" href="#shindan">3問で自分に合う施設を診断</a><a class="btn ghost" href="{{BASE}}/facilities/">比較表を見る</a></div>
+    <h1>西葛西のインドアゴルフ、<wbr>目的別にえらぶ。</h1>
+    <p class="lead">習い放題のスクール、短期集中、24時間の打席、屋外の大型練習場。料金と通い方の違いを、各施設の公開情報をもとに地元目線で整理しています。</p>
+    <div class="quick"><b>どんな条件で探しますか？</b>
+      <div class="chips">
+        <a href="#sagasu" data-pick="near">駅から徒歩5分以内</a>
+        <a href="#sagasu" data-pick="late">仕事帰り・夜に通いたい</a>
+        <a href="#sagasu" data-pick="rental">手ぶらで行きたい</a>
+        <a href="#sagasu" data-pick="parking">車で通いたい</a>
+      </div>
+    </div>
+    <div class="sub"><a href="#shindan">3問で診断する</a><a href="{{BASE}}/facilities/">比較表を見る</a><span>PR｜当サイトは西葛西インドアゴルフが運営しています（<a href="{{BASE}}/about/#pr">詳しく</a>）</span></div>
   </div>
   <svg class="scene" viewBox="0 0 640 420" role="img" aria-label="インドア打席から見るシミュレーター画面のフェアウェイ">
     <defs>
@@ -57,51 +103,100 @@ fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:700;margin-bottom
   </svg>
 </div></section>
 
-<section class="band" id="shindan"><div class="wrap">
-  <h2 style="margin-top:0">3問でわかる、あなた向きの施設</h2>
-  <p class="note">選んだ条件と各施設の公開情報（料金体系・時間帯・レッスン形式）を照らし合わせて表示します。当サイトの運営元の施設も同じ基準で判定し、同点の場合は他施設を先に表示します（<a href="{{BASE}}/about/#pr">広告表記について</a>）。</p>
+<section class="band" id="sagasu"><div class="wrap">
+  <div class="sh"><span class="no">01</span><h2>条件でしぼりこむ</h2><a class="more" href="{{BASE}}/facilities/">比較表で見る</a></div>
+  <p class="intro">気になる条件を押すと、当てはまる施設だけが残ります（複数選ぶと、すべてに当てはまる施設）。</p>
+  <div class="filters" id="filters" role="group" aria-label="条件"></div>
+  <div class="fbar"><span id="count" aria-live="polite"></span><button type="button" id="clear">条件をクリア</button></div>
+  <div class="res" id="res"></div>
+  <p class="note">条件は、各施設の公式サイトや公開情報で確認できたものだけで判定しています。確認できていない項目は「当てはまらない」扱いになるため、実際には対応している場合があります。料金は税込の目安です。最新情報は各施設の公式サイトでご確認ください。「運営元」の表示がある施設は当サイトの運営元です。</p>
+</div></section>
+
+<section class="band alt" id="shindan"><div class="wrap">
+  <div class="sh"><span class="no">02</span><h2>3問でわかる、あなた向きの施設</h2></div>
+  <p class="intro">選んだ条件と各施設の公開情報（料金体系・時間帯・レッスン形式）を照らし合わせて表示します。当サイトの運営元の施設も同じ基準で判定し、同点の場合は他施設を先に表示します（<a href="{{BASE}}/about/#pr">広告表記について</a>）。</p>
   <form class="q" id="qf">
     <div>
       <fieldset><legend>1. いちばんの目的は？</legend><div class="opts" id="o1"></div></fieldset>
       <fieldset><legend>2. 通いたい時間帯は？</legend><div class="opts" id="o2"></div></fieldset>
       <fieldset><legend>3. 月の予算は？</legend><div class="opts" id="o3"></div></fieldset>
     </div>
-    <div aria-live="polite"><h3 style="margin-top:0">おすすめ順</h3><div id="out"></div></div>
+    <div aria-live="polite"><h3 style="margin-top:0">合いそうな順</h3><div id="out"></div></div>
   </form>
 </div></section>
 
+<section class="band"><div class="wrap">
+  <div class="sh"><span class="no">03</span><h2>選ぶ前に知っておきたい3つのタイプ</h2></div>
+  <p class="intro">同じ「インドアゴルフ」でも、お金の払い方と通い方がまったく違います。自分がどれに近いかを先に決めると、比べやすくなります。</p>
+  <div class="types">
+    <div class="ty"><span class="k">TYPE A</span><h3>月額習い放題スクール</h3><p>月会費の範囲で、決まった時間帯のレッスンを何度でも受けられる形。ゼロから始める人が続けやすい。</p><ul><li><b>強み</b>1回あたりが安くなる</li><li><b>注意</b>時間帯プランで料金が変わる</li></ul></div>
+    <div class="ty"><span class="k">TYPE B</span><h3>短期集中・コース型</h3><p>2〜12か月の期間を一括で申し込み、コースデビューまで一気に仕上げる形。総額は大きめ。</p><ul><li><b>強み</b>ゴールと期限がはっきり</li><li><b>注意</b>途中解約の条件を必ず確認</li></ul></div>
+    <div class="ty"><span class="k">TYPE C</span><h3>打席・シミュレーター会員</h3><p>レッスンより「自分で打つ時間」を買う形。データを見ながら、自分のペースで練習できる。</p><ul><li><b>強み</b>自分のペースで通える</li><li><b>注意</b>完全初心者はレッスン併用が安心</li></ul></div>
+  </div>
+  <p style="margin-top:18px">料金の比べ方は<a href="{{BASE}}/articles/indoor-golf-ryokin-souba/">インドアゴルフの料金相場</a>で詳しく解説しています。</p>
+</div></section>
+
 <section class="band alt"><div class="wrap">
-  <div class="sechd"><h2>新着記事</h2><a href="{{BASE}}/articles/">記事一覧へ</a></div>
+  <div class="sh"><span class="no">04</span><h2>新着記事</h2><a class="more" href="{{BASE}}/articles/">記事一覧へ</a></div>
   <div class="alist">{{LATEST}}</div>
 </div></section>
 
 <section class="band"><div class="wrap">
-  <div class="sechd"><h2>西葛西・葛西エリア 比較表</h2><a href="{{BASE}}/facilities/">施設ごとの詳細へ</a></div>
-  {{COMPARE}}
-</div></section>
-
-<section class="band alt"><div class="wrap">
-  <h2 style="margin-top:0">選ぶ前に知っておきたい3つのタイプ</h2>
-  <div class="cols">
-    <div class="col"><h3>月額習い放題スクール</h3><p>月会費の範囲で、決まった時間帯のレッスンを何度でも受けられる形。ゼロから始める人が続けやすい。</p><ul><li>強み：1回あたりが安くなる</li><li>注意：時間帯プランで料金が変わる</li></ul></div>
-    <div class="col"><h3>短期集中・コース型</h3><p>2〜12か月の期間を一括で申し込み、コースデビューまで一気に仕上げる形。総額は大きめ。</p><ul><li>強み：ゴールと期限がはっきり</li><li>注意：途中解約の条件を必ず確認</li></ul></div>
-    <div class="col"><h3>打席・シミュレーター会員</h3><p>レッスンより「自分で打つ時間」を買う形。データ計測やバーチャルラウンド、仲間とのイベントも楽しめる。</p><ul><li>強み：自分のペースで通える</li><li>注意：完全初心者はレッスン併用が安心</li></ul></div>
+  <div class="op">
+    <div>
+      <div class="sh"><h2>このサイトの運営について</h2></div>
+      <p>西葛西ゴルフ帖は、西葛西駅前のインドアゴルフ施設「西葛西インドアゴルフ」が運営しています。運営元の施設には「運営元」と表示し、診断や比較は他の施設と同じ基準で判定しています。</p>
+      <ul><li>他施設から掲載料・紹介料は受け取っていません</li><li>口コミ・体験談を作って載せることはしません</li><li>料金などは公開情報で確認し、確認した月を施設ページに記載しています</li></ul>
+      <p class="note" style="margin-top:10px"><a href="{{BASE}}/about/">運営者情報・掲載方針</a></p>
+    </div>
+    <div>
+      <p><b>運営元の体験レッスン</b></p>
+      <p style="font-size:15px">西葛西駅 徒歩1分、打席は24時間利用可。体験レッスンは公式サイトから予約できます。</p>
+      <a class="btn" href="{{TRIAL}}">体験レッスンを見る</a>
+    </div>
   </div>
 </div></section>
 
 <script>
 {
 const S = {{FAC_JSON}};
+const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const B = "{{BASE}}";
+const self = s => s.self ? '<a class="tag self" href="'+B+'/about/" title="当サイトの運営元です">運営元</a>' : '';
+
+/* 01 条件でしぼりこむ */
+const FT = [["near","駅から徒歩5分以内"],["late","22時以降も営業"],["trial","体験無料"],["rental","手ぶらOK（レンタル）"],["sim","全打席シミュレーター"],["parking","駐車場あり"],["outdoor","屋外練習場"]];
+const FL = Object.fromEntries(FT);
+const on = new Set();
+const fb = document.getElementById("filters"), res = document.getElementById("res"), cnt = document.getElementById("count");
+fb.innerHTML = FT.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="false">${l}</button>`).join("");
+function draw(){
+  fb.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed", on.has(b.dataset.k)));
+  const hit = S.filter(s=>[...on].every(k=>(s.features||[]).includes(k)));
+  cnt.textContent = on.size ? `${S.length}施設中 ${hit.length}施設が当てはまります` : `${S.length}施設を表示中`;
+  res.innerHTML = hit.length ? hit.map(s=>`<div class="fc${s.self?' me':''}">
+    <div class="top"><div><h3><a href="${B}/facilities/${esc(s.slug)}/">${esc(s.name)}</a></h3><span class="type">${esc(s.type)}</span></div>${self(s)}</div>
+    <p class="why">${esc(s.why)}</p>
+    <dl><dt>料金の目安</dt><dd>${esc(s.price)}</dd><dt>アクセス</dt><dd>${esc(s.access)}</dd></dl>
+    <div class="feats">${(s.features||[]).map(k=>`<span class="feat">${esc(FL[k])}</span>`).join("")}</div>
+    <a class="go" href="${B}/facilities/${esc(s.slug)}/">詳しく見る →</a></div>`).join("")
+    : '<p class="empty">すべてに当てはまる施設はありませんでした。条件を1つ外してみてください。</p>';
+}
+fb.addEventListener("click", e=>{const b=e.target.closest("button");if(!b)return;on.has(b.dataset.k)?on.delete(b.dataset.k):on.add(b.dataset.k);draw();});
+document.getElementById("clear").addEventListener("click", ()=>{on.clear();draw();});
+document.querySelectorAll("[data-pick]").forEach(a=>a.addEventListener("click", ()=>{on.clear();on.add(a.dataset.pick);draw();}));
+draw();
+
+/* 02 3問診断 */
 const Q = {o1:[["learn","ゼロから習いたい"],["fast","短期で一気に上達"],["self","自分のペースで打ちたい"],["fun","仲間・イベントを楽しみたい"]],o2:[["day","平日の昼"],["night","平日の夜"],["we","土日"]],o3:[["low","〜1万円"],["mid","1〜2万円"],["any","こだわらない"]]};
 const key = {o1:"goal",o2:"time",o3:"bud"}, def = {o1:0,o2:1,o3:1};
-const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 for (const id in Q) document.getElementById(id).innerHTML = Q[id].map(([v,l],i)=>`<label><input type="radio" name="${id}" value="${v}" ${i===def[id]?"checked":""}><span>${l}</span></label>`).join("");
 const form = document.getElementById("qf"), out = document.getElementById("out");
 function run(){
   const v = {}; for (const id in Q) v[key[id]] = form.querySelector(`input[name=${id}]:checked`)?.value;
   const r = S.map((s,i)=>{let sc=0;const g=s.tags.goal.indexOf(v.goal);if(g===0)sc+=6;else if(g>0)sc+=4;if(s.tags.time.includes(v.time))sc+=1;if(s.tags.bud.includes(v.bud))sc+=2;return{s,sc,i}})
     .sort((a,b)=>b.sc-a.sc||(a.s.self?1:0)-(b.s.self?1:0)||a.i-b.i).slice(0,3);
-  out.innerHTML = r.map((x,k)=>`<div class="rk"><div class="n">${k+1}</div><div><a href="{{BASE}}/facilities/${esc(x.s.slug)}/"><b>${esc(x.s.name)}</b></a>${x.s.self?'<span class="tag self">運営元</span>':''}<p>${esc(x.s.why)}</p><span class="tag">${esc(x.s.type)}</span><span class="tag">${esc(x.s.price)}</span></div></div>`).join("") + '<p class="note">料金は目安です。体験で混雑状況と追加費用を確認しましょう。</p>';
+  out.innerHTML = r.map((x,k)=>`<div class="rk"><div class="n">${k+1}</div><div><a href="${B}/facilities/${esc(x.s.slug)}/"><b>${esc(x.s.name)}</b></a>${self(x.s)}<p>${esc(x.s.why)}</p><span class="tag">${esc(x.s.type)}</span><span class="tag">${esc(x.s.price)}</span></div></div>`).join("") + '<p class="note">料金は目安です。体験で混雑状況と追加費用を確認しましょう。</p>';
 }
 form.addEventListener("change", run); form.addEventListener("submit", e=>e.preventDefault()); run();
 }

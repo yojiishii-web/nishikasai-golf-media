@@ -181,7 +181,7 @@ def build():
           f'<section class="band"><div class="wrap"><h1>施設を比較する</h1>{compare_table()}<div class="fgrid2">{"".join(fac_card(f) for f in FAC)}</div></div></section>', "/facilities/"))
 
     # トップ
-    fjson = json.dumps([{k: f.get(k) for k in ("slug", "name", "self", "type", "price", "tags", "why")} for f in FAC], ensure_ascii=False)
+    fjson = json.dumps([{k: f.get(k) for k in ("slug", "name", "self", "type", "price", "tags", "why", "access", "who", "features", "checked")} for f in FAC], ensure_ascii=False)
     top = (ROOT / "templates/home.html").read_text(encoding="utf-8")
     top = (top.replace("{{BASE}}", BASE).replace("{{LATEST}}", "".join(art_item(a) for a in arts[:6]))
               .replace("{{COMPARE}}", compare_table()).replace("{{FAC_JSON}}", fjson.replace("</", "<\\/"))
