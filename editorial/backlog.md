@@ -17,4 +17,4 @@
 - インドアゴルフの料金相場（indoor-golf-ryokin-souba）
 - 24時間営業のインドアゴルフ（24jikan-indoor-golf）
 - 西葛西のゴルフスクール初心者ガイド（nishikasai-golf-school-shoshinsha）※draft・【要確認】
-- 西葛西で夜にゴルフ練習するなら（nishikasai-golf-yoru）
+- 西葛西で夜にゴルフ練習するなら（nishikasai-golf-yoru）※オーナー指示で非公開（draft）
