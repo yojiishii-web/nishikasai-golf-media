@@ -27,6 +27,12 @@ jobs:
         run: python build.py
         env:
           SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+      - name: 非公開中ならサイトを閉じる（リポジトリ直下に SITE_CLOSED があるとき）
+        if: hashFiles('SITE_CLOSED') != ''
+        run: |
+          rm -rf dist && mkdir dist
+          printf '<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>非公開</title></head><body><p>このサイトは現在公開していません。</p></body></html>\n' > dist/index.html
+          printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
