@@ -103,7 +103,7 @@ def page(title, desc, body, path, jsonld=None, extra_head=""):
 <link rel="canonical" href="{e(canonical)}"><meta property="og:title" content="{e(full_title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{e(canonical)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{BASE}/static/style.css">{ld}{extra_head}</head><body>
-<header><div class="wrap hdr"><a class="logo" href="{BASE}/"><svg width="20" height="24" viewBox="0 0 22 26" aria-hidden="true"><path d="M4 1v24" stroke="#fff" stroke-width="2.4"/><path d="M5 2l14 5-14 5z" fill="#e2402b"/></svg>{e(CFG['site_name'])}</a>
+<header><div class="wrap hdr"><a class="logo" href="{BASE}/"><svg width="20" height="24" viewBox="0 0 22 26" aria-hidden="true"><path d="M4 1v24" stroke="currentColor" stroke-width="2.4"/><path d="M5 2l14 5-14 5z" fill="#e2402b"/></svg>{e(CFG['site_name'])}</a>
 <nav><a href="{BASE}/articles/">記事一覧</a><a href="{BASE}/facilities/">施設を比較</a><a href="{BASE}/#shindan">3問診断</a><a href="{BASE}/about/">運営者情報</a></nav></div></header>
 <main>{body}</main>
 <footer class="band"><div class="wrap fgrid">
@@ -181,7 +181,7 @@ def build():
           f'<section class="band"><div class="wrap"><h1>施設を比較する</h1>{compare_table()}<div class="fgrid2">{"".join(fac_card(f) for f in FAC)}</div></div></section>', "/facilities/"))
 
     # トップ
-    fjson = json.dumps([{k: f.get(k) for k in ("slug", "name", "self", "type", "price", "tags", "why", "access", "who", "features", "checked")} for f in FAC], ensure_ascii=False)
+    fjson = json.dumps([{k: f.get(k) for k in ("slug", "name", "self", "type", "price", "tags", "why", "access", "who", "features", "checked", "points", "join", "trial", "hours", "cta_url")} for f in FAC], ensure_ascii=False)
     top = (ROOT / "templates/home.html").read_text(encoding="utf-8")
     top = (top.replace("{{BASE}}", BASE).replace("{{LATEST}}", "".join(art_item(a) for a in arts[:6]))
               .replace("{{COMPARE}}", compare_table()).replace("{{FAC_JSON}}", fjson.replace("</", "<\\/"))
